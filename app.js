@@ -13,7 +13,12 @@
     "hero.title": "ভাড়ার খাতা, এখন আপনার ফোনে।",
     "hero.lead": "প্রত্যেক ভাড়াটিয়ার ভাড়া আর বিল (গ্যাস, ওয়াসা, বিদ্যুৎ, পরিষ্কার, দারোয়ান) এক জায়গায় রাখুন। এই মাসে কে দিয়েছেন দেখুন, ক্যাশ বা বিকাশের হিসাব কয়েক সেকেন্ডে লিখুন, আর প্রতিটি তারিখের আগে রিমাইন্ডার পান।",
     "cta.play": "Google Play থেকে নিন",
-    "hero.cta2": "কীভাবে চলে দেখুন",
+    "hero.cta2": "২ মিনিটের ভিডিও দেখুন",
+    "tour.title": "দুই মিনিটে TenantGo দেখুন",
+    "tour.body": "বাড়ি ও ভাড়াটিয়া যোগ করা, ভাড়া আদায়, রিমাইন্ডার সেট করা আর রিপোর্ট এক্সপোর্ট, সব এক ভিডিওতে।",
+    "tour.play": "TenantGo-এর ভিডিওটি চালান, ২ মিনিট ২২ সেকেন্ড",
+    "tour.note": "ভিডিওটি ইংরেজিতে, সাবটাইটেলসহ। এটি YouTube থেকে চলে।",
+    "tour.yt": "YouTube-এ দেখুন",
     "hero.facts": "ফ্রি · বিজ্ঞাপন নেই · ইন্টারনেট ছাড়াই চলে · বাংলা ও ইংরেজি",
     "khata.alt": "ডিসেম্বরের নমুনা ভাড়ার খাতা: তিনটি ফ্ল্যাট পরিশোধিত, দুটি বাকি।",
     "khata.title": "ভাড়ার খাতা · ডিসেম্বর ২০২৬",
@@ -141,6 +146,18 @@
   if (initial === "bn") apply("bn");
 
   toggle.addEventListener("click", () => apply(document.documentElement.lang === "bn" ? "en" : "bn"));
+
+  // YouTube loads only after the visitor presses play.
+  const tourPlay = document.getElementById("tour-play");
+  tourPlay?.addEventListener("click", () => {
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/BWysJkwwNNo?autoplay=1&rel=0&hl=" + document.documentElement.lang;
+    frame.title = "TenantGo tour video";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    tourPlay.replaceWith(frame);
+    frame.focus();
+  }, { once: true });
 
   const form = document.getElementById("contact-form");
   const formStatus = document.getElementById("contact-status");
